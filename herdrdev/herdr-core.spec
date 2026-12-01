@@ -4,13 +4,13 @@ Name:           herdr-core
 # Keep each architecture's version and checksum together for Renovate.
 %ifarch x86_64
 %global upstream_arch x86_64
-%global upstream_sha256 3054ec3992ce80c5715d721caa9dcefa6056721d15dc113f4750afce763ba5df
-Version:        0.1.22
+%global upstream_sha256 c2779a183d8dae5183e08a3492b7fcb24e95d5da26386428365a884a9c02066d
+Version:        0.1.23
 %endif
 %ifarch aarch64
 %global upstream_arch aarch64
-%global upstream_sha256 98757985245d45f8d73dd85e68b139b7f167c28488bb89edd9834c3f5a5cf4cf
-Version:        0.1.22
+%global upstream_sha256 7ea2d4a3ed1d5b8b93331f72666aabf6e219dc73c1791a84ab4ff4a6ef93483d
+Version:        0.1.23
 %endif
 Release:        1%{?dist}
 Summary:        Persistent terminal runtime for coding agents
