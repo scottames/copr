@@ -5,13 +5,13 @@ Name:           herdr-app
 # Keep each architecture's version and checksum together for Renovate.
 %ifarch x86_64
 %global upstream_arch x86_64
-%global upstream_sha256 8a11edd79dd40b349f7286cf51910b62e21136daf8f03005a9fd2c4dc5830f83
-Version:        0.1.18
+%global upstream_sha256 d52ba97b72b319e0457bccf97489cbea5b636fdbfbf8e50732fb7d17c2bcd2d4
+Version:        0.1.20
 %endif
 %ifarch aarch64
 %global upstream_arch aarch64
-%global upstream_sha256 3bf51505cb1e7d61e63ccdc2655e8819f4b452babead9922fe4bb6fe69e91350
-Version:        0.1.18
+%global upstream_sha256 ded27ad7fc1e23932a4db951f42b6b8f7919bd57477fe3cbdc8a2f69922a6ff4
+Version:        0.1.20
 %endif
 Release:        1%{?dist}
 Summary:        Desktop app for persistent terminals and coding agents
