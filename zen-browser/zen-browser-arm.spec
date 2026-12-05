@@ -3,7 +3,7 @@
 %global             debug_package %{nil}
 
 Name:               zen-browser-arm
-Version:            1.25b
+Version:            1.25.1b
 Release:            1%{?dist}
 Summary:            Zen Browser
 
