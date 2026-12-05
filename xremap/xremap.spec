@@ -3,8 +3,8 @@
 %global rust_version 1.100.0
 
 Name:           xremap
-%global commit 5bb2b582cd603d3467b61cd8aca259898d113ec3
-Version:        0.15.19
+%global commit 948cdf664dff0c6946879b373cab668bac12d228
+Version:        0.15.20
 Release:        %autorelease
 Summary:        Linux key remapper with X11 and Wayland desktop support
 License:        MIT
