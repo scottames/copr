@@ -22,5 +22,5 @@ jobs:
         with:
           ignore_superseded_runs: true
           delay: '3' # default: 1
-          retries: '30' # poll for up to 30 minutes after the initial delay
+          retries: '120' # allow time for native builds followed by install checks
           polling_interval: '1' # default

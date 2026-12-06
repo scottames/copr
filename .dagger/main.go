@@ -37,6 +37,18 @@ func (m *Copr) BuildSpecFile(
 		Stdout(ctx)
 }
 
+// PackageRpms exports binary RPMs for a clean install test on the same target.
+func (m *Copr) PackageRpms(
+	// +defaultPath="/"
+	source *dagger.Directory,
+	specFile string,
+	fedoraVersion string,
+) *dagger.Directory {
+	return m.buildSpecContainer(source, specFile, fedoraVersion).
+		WithExec(shC(`mkdir /packages && find /root/rpmbuild/RPMS -name '*.rpm' ! -name '*-debuginfo-*' ! -name '*-debugsource-*' -exec cp {} /packages/ \;`)).
+		Directory("/packages")
+}
+
 // TestPackage validates a built RPM in a disposable Fedora container.
 func (m *Copr) TestPackage(
 	ctx context.Context,

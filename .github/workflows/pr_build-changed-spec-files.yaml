@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
+      install-targets: ${{ steps.set-matrix.outputs.install-targets }}
       has-changes: ${{ steps.set-matrix.outputs.has-changes }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -56,6 +57,7 @@ jobs:
             .github/workflows/pr_build-changed-spec-files.yaml
             scripts/changed-package-specs.sh
             scripts/test-changed-package-specs.sh
+            scripts/test-rpm-installs.sh
       - name: Set matrix output
         id: set-matrix
         # yamllint disable rule:line-length
@@ -63,6 +65,7 @@ jobs:
           CHANGED_FILES_JSON: ${{ steps.changed-files.outputs.all_changed_and_modified_files }}
           BUILD_TARGETS_CHANGED: ${{ steps.changed-build-targets.outputs.any_modified }}
           BUILD_TOOLING_CHANGED: ${{ steps.changed-build-tooling.outputs.any_modified }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           build_targets_json=$(jq -c . .github/spec-build-targets.json)
           fedora_versions=$(jq -r '.default_fedora_versions | join(" ")' <<< "$build_targets_json")
@@ -80,6 +83,10 @@ jobs:
 
           if [ -n "$files" ]; then
             for file in $files; do
+              project=${file%%/*}
+              # A new project can test its first PR before its COPR exists.
+              published=false
+              if git cat-file -e "$BASE_SHA:$project" 2>/dev/null; then published=true; fi
               runners="ubuntu-24.04"
               file_fedora_versions="$fedora_versions"
 
@@ -98,17 +105,22 @@ jobs:
                 for fv in $file_fedora_versions; do
                   include_array=$(echo "$include_array" | jq -c \
                     --arg spec "$file" \
+                    --arg project "$project" \
+                    --argjson published "$published" \
                     --arg os "$os" \
                     --arg fv "$fv" \
-                    '. += [{"spec-file": $spec, "os": $os, "fedora-version": $fv}]')
+                    '. += [{"spec-file": $spec, project: $project, published: $published, os: $os, "fedora-version": $fv}]')
                 done
               done
             done
           fi
 
           matrix_json=$(jq -cn --argjson inc "$include_array" '{"include": $inc}')
-          echo "matrix=$matrix_json" >> "$GITHUB_OUTPUT"
-          echo "has-changes=$(jq -r 'length > 0' <<< "$include_array")" >> "$GITHUB_OUTPUT"
+          {
+            echo "matrix=$matrix_json"
+            echo "install-targets=$(jq -c 'map(del(."spec-file")) | unique' <<< "$include_array")"
+            echo "has-changes=$(jq -r 'length > 0' <<< "$include_array")"
+          } >> "$GITHUB_OUTPUT"
   # yamllint enable rule:line-length
   audit-xremap:
     name: Audit xremap dependencies
@@ -163,7 +175,13 @@ jobs:
           version: 0.21.12
           verb: call
           # yamllint disable-line rule:line-length
-          args: build-spec-file --spec-file "${{ matrix.spec-file }}" --fedora-version "${{ matrix.fedora-version }}"
+          args: package-rpms --spec-file "${{ matrix.spec-file }}" --fedora-version "${{ matrix.fedora-version }}" export --path packages
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rpm-${{ matrix.project }}.${{ matrix.os }}.f${{ matrix.fedora-version }}.${{ strategy.job-index }}
+          path: packages/*.rpm
+          if-no-files-found: error
+          retention-days: 1
       - name: Validate package lifecycle
         if: matrix.spec-file == 'xremap/xremap.spec'
         # yamllint disable-line rule:line-length
@@ -173,3 +191,25 @@ jobs:
           verb: call
           # yamllint disable-line rule:line-length
           args: test-package --spec-file "${{ matrix.spec-file }}" --fedora-version "${{ matrix.fedora-version }}" --test-script xremap/test-package.sh --package-name xremap
+  install-rpms:
+    name: install ${{ matrix.project }} (F${{ matrix.fedora-version }}, ${{ matrix.os }})
+    needs: [detect-changes, build-spec]
+    if: needs.detect-changes.outputs.has-changes == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.detect-changes.outputs.install-targets) }}
+    runs-on: ${{ matrix.os }}
+    container: quay.io/fedora/fedora:${{ matrix.fedora-version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: rpm-${{ matrix.project }}.${{ matrix.os }}.f${{ matrix.fedora-version }}.*
+          merge-multiple: true
+          path: packages
+      - name: Install each RPM in a fresh Fedora root
+        env:
+          PROJECT: ${{ matrix.project }}
+          USE_PROJECT_COPR: ${{ matrix.published }}
+        run: bash scripts/test-rpm-installs.sh "$PROJECT" packages
