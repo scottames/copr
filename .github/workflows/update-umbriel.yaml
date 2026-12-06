@@ -1,0 +1,30 @@
+---
+name: Update Umbriel snapshot
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: bash scripts/update-umbriel-snapshot.sh
+      # Use the existing app so the PR triggers the normal build checks.
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app
+        with:
+          client-id: ${{ secrets.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          token: ${{ steps.app.outputs.token }}
+          branch: updates/umbriel-snapshot
+          add-paths: noctalia/umbriel.spec
+          title: "chore(deps): update Umbriel snapshot"
+          commit-message: "chore(deps): update Umbriel snapshot"
+          body: "Update the compositor from upstream cachix and the portal from that commit's flake.lock."

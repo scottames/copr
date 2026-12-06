@@ -128,6 +128,22 @@
   customManagers: [
     {
       customType: 'regex',
+      managerFilePatterns: ['/^noctalia/(?:noctalia|luciole)\\.spec$/'],
+      matchStrings: ['Name:\\s*(?<depName>noctalia|luciole)\\nVersion:\\s*(?<currentValue>\\S+)'],
+      packageNameTemplate: 'noctalia-dev/{{{depName}}}',
+      datasourceTemplate: 'github-releases',
+      extractVersionTemplate: '^v(?<version>\\d+\\.\\d+\\.\\d+)$',
+    },
+    {
+      customType: 'regex',
+      managerFilePatterns: ['/^noctalia/noctalia-greeter\\.spec$/'],
+      matchStrings: ['Version:\\s*(?<currentValue>\\S+)'],
+      depNameTemplate: 'noctalia-dev/noctalia-greeter',
+      datasourceTemplate: 'github-tags',
+      extractVersionTemplate: '^v(?<version>\\d+\\.\\d+\\.\\d+)$',
+    },
+    {
+      customType: 'regex',
       managerFilePatterns: ['/^xremap/xremap\\.spec$/'],
       matchStrings: [
         '%global commit (?<currentDigest>[0-9a-f]{40})\\nVersion:\\s*(?<currentValue>\\S+)\\nRelease:[^\\n]+',
