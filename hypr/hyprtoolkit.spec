@@ -19,7 +19,7 @@ BuildRequires:  pkgconfig(absl_flat_hash_map)
 BuildRequires:  pkgconfig(aquamarine) >= 0.10.0
 BuildRequires:  pkgconfig(egl)
 BuildRequires:  pkgconfig(gbm)
-BuildRequires:  pkgconfig(hyprgraphics)
+BuildRequires:  pkgconfig(hyprgraphics) >= 0.8.0
 BuildRequires:  pkgconfig(hyprlang)
 BuildRequires:  pkgconfig(hyprutils)
 BuildRequires:  pkgconfig(iniparser)
@@ -65,7 +65,7 @@ sed -i '/#include "ConfigManager.hpp"/a #include <climits>\n#include <unistd.h>'
 %license LICENSE
 %doc README.md
 %{_libdir}/lib%{name}.so.%{version}
-%{_libdir}/lib%{name}.so.7
+%{_libdir}/lib%{name}.so.8
 
 %files devel
 %{_includedir}/%{name}/
