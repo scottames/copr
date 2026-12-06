@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Noctalia
+Comment=Noctalia desktop on Umbriel
+Type=Application
+Exec=start-noctalia
+TryExec=start-noctalia
