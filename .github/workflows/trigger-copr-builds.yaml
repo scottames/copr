@@ -99,9 +99,9 @@ jobs:
             SPEC_IFARCH_ARCHES="$(grep -Po '^%ifarch\s+\K.*' "$COPR_SPEC_FILE" | tr ' ' '\n' | grep -E '^(x86_64|aarch64)$' | sort -u | xargs || true)"
 
             SPEC_ARCHES="x86_64"
-            if [ "$SPEC_BUILD_ARCH" = "noarch" ]; then
-              SPEC_ARCHES="x86_64"
-            elif [ -n "$SPEC_EXCLUSIVE_ARCHES" ]; then
+            # An explicit target list also applies to noarch RPMs: each
+            # selected COPR chroot needs the package in its own repository.
+            if [ -n "$SPEC_EXCLUSIVE_ARCHES" ]; then
               SPEC_ARCHES=""
               if [[ "$SPEC_EXCLUSIVE_ARCHES" == *x86_64* ]]; then
                 SPEC_ARCHES="${SPEC_ARCHES} x86_64"
@@ -110,7 +110,7 @@ jobs:
                 SPEC_ARCHES="${SPEC_ARCHES} aarch64"
               fi
               SPEC_ARCHES="$(xargs <<< "$SPEC_ARCHES")"
-            elif [ -n "$SPEC_IFARCH_ARCHES" ]; then
+            elif [ "$SPEC_BUILD_ARCH" != "noarch" ] && [ -n "$SPEC_IFARCH_ARCHES" ]; then
               SPEC_ARCHES="$SPEC_IFARCH_ARCHES"
             fi
 

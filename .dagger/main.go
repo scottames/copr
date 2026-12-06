@@ -84,17 +84,20 @@ func (m *Copr) buildSpecContainer(
 	container := dag.Container().
 		From(
 			fmt.Sprintf("quay.io/fedora/fedora:%s", fedoraVersion),
-		).
-		WithExec(shC("dnf copr enable -y scottames/awww")).
-		WithExec(shC("dnf copr enable -y scottames/hypr")).
-		WithExec(shC("dnf copr enable -y scottames/ghostty")).
-		WithExec(shC("dnf copr enable -y scottames/vicinae")).
-		WithExec(shC("dnf copr enable -y scottames/zen-browser")).
-		WithExec([]string{
-			"dnf", "install", "-y",
-			"ca-certificates", "curl", "wget",
-			"dnf-plugins-core", "rpm", "rpm-build", "rpmdevtools",
-		}).
+		)
+	// Noctalia builds against stock Fedora; Ghostty is a runtime dependency.
+	if filepath.Dir(specFile) != "noctalia" {
+		container = container.WithExec(shC("dnf copr enable -y scottames/awww")).
+			WithExec(shC("dnf copr enable -y scottames/hypr")).
+			WithExec(shC("dnf copr enable -y scottames/ghostty")).
+			WithExec(shC("dnf copr enable -y scottames/vicinae")).
+			WithExec(shC("dnf copr enable -y scottames/zen-browser"))
+	}
+	container = container.WithExec([]string{
+		"dnf", "install", "-y",
+		"ca-certificates", "curl", "wget",
+		"dnf-plugins-core", "rpm", "rpm-build", "rpmdevtools",
+	}).
 		WithMountedDirectory("/workspace", source).
 		WithWorkdir("/workspace")
 
