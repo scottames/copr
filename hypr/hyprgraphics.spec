@@ -12,6 +12,7 @@ ExcludeArch:    %{ix86}
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
+BuildRequires:  giflib-devel
 
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(glesv2)
@@ -58,7 +59,7 @@ Development files for %{name}.
 %files
 %license LICENSE
 %doc README.md
-%{_libdir}/lib%{name}.so.6
+%{_libdir}/lib%{name}.so.7
 %{_libdir}/lib%{name}.so.%{version}
 
 %files devel
