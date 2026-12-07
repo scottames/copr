@@ -103,16 +103,18 @@ func (m *Copr) buildSpecContainer(
 
 	specFileName := filepath.Base(specFile)
 	specFileDir := filepath.Dir(specFile)
+	// Project scripts are CI/maintainer tools, not RPM inputs.
+	findSources := fmt.Sprintf("find %s -path %s/scripts -prune -o -type f", specFileDir, specFileDir)
 
 	return container.
 		WithExec([]string{"rpmdev-setuptree"}).
 		// Copy spec file from source directory to SOURCES
 		WithExec([]string{"cp", specFile, fmt.Sprintf("/root/rpmbuild/SPECS/%s", specFileName)}).
 		// Copy additional source files from the spec directory to SOURCES
-		WithExec(shC(fmt.Sprintf("find %s -type f \\( -name '*.desktop' -o -name '*.json' -o -name '*.sh' -o -name '*.conf' -o -name '*.patch' \\) -exec cp {} /root/rpmbuild/SOURCES/ \\;", specFileDir))).
+		WithExec(shC(findSources + " \\( -name '*.desktop' -o -name '*.json' -o -name '*.sh' -o -name '*.conf' -o -name '*.patch' \\) -exec cp {} /root/rpmbuild/SOURCES/ \\;")).
 
 		// Include other local text sources, such as lockfiles, units, and package documentation.
-		WithExec(shC(fmt.Sprintf("find %s -type f ! -name '*.spec' ! -name '.*' -exec sh -c 'file \"$1\" | grep -q \"text\\|script\" && cp \"$1\" /root/rpmbuild/SOURCES/' _ {} \\;", specFileDir))).
+		WithExec(shC(findSources + " ! -name '*.spec' ! -name '.*' -exec sh -c 'file \"$1\" | grep -q \"text\\|script\" && cp \"$1\" /root/rpmbuild/SOURCES/' _ {} \\;")).
 
 		// Validate spec file syntax first
 		WithExec([]string{"rpmspec", "-q", "--srpm", fmt.Sprintf("/root/rpmbuild/SPECS/%s", specFileName)}).
