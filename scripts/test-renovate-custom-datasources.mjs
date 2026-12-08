@@ -25,6 +25,34 @@ const { doAutoReplace } = await load('workers/repository/update/branch/auto-repl
 const { embedChangelogs } = await load('workers/repository/changelog/index.js');
 const config = json5.parse(await readFile('.github/renovate.json5', 'utf8'));
 
+for (const [name, source, previous, release] of [
+  ['noctalia', 'github-releases', '5.5.0', '5.6.0'],
+  ['luciole', 'github-releases', null, '1.0.0'],
+  ['noctalia-greeter', 'github-tags', '1.7.1', '1.7.2'],
+]) {
+  test(`${name}: extract the stable source and apply a release independently`, async (t) => {
+    const path = `noctalia/${name}.spec`;
+    const content = await readFile(path, 'utf8');
+    const manager = config.customManagers.find((m) =>
+      m.managerFilePatterns.some((pattern) => new RegExp(pattern.slice(1, -1)).test(path)));
+    const [dep] = extractPackageFile(content, path, manager).deps;
+    assert.equal(dep.datasource, source);
+    assert.equal(dep.packageName ?? dep.depName, `noctalia-dev/${name}`);
+    assert.equal(new RegExp(dep.extractVersion).exec(`v${release}`).groups.version, release);
+    // Replay a real release transition. Luciole has only one stable release.
+    if (!previous) return;
+    const directory = await mkdtemp(join(tmpdir(), 'renovate-noctalia-'));
+    t.after(() => rm(directory, { recursive: true, force: true }));
+    GlobalConfig.set({ platform: 'github', localDir: directory });
+    const old = content.replace(/^(Version:\s*)\S+/m, `$1${previous}`);
+    const [oldDep] = extractPackageFile(old, path, manager).deps;
+    const updated = await doAutoReplace({
+      ...manager, ...oldDep, manager: 'regex', depIndex: 0, packageFile: path, newValue: release,
+    }, old, false, true);
+    assert.equal(updated, old.replace(`Version:        ${previous}`, `Version:        ${release}`));
+  });
+}
+
 test('xremap: update version and commit together, reset Release, and retain normal automerge', async () => {
   const packageFile = 'xremap/xremap.spec';
   const manager = config.customManagers.find((m) => m.depNameTemplate === 'xremap/xremap');

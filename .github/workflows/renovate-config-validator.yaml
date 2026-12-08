@@ -13,6 +13,9 @@ on:
       - herdrdev/herdr-app.spec
       - herdrdev/herdr-core.spec
       - xremap/xremap.spec
+      - noctalia/noctalia.spec
+      - noctalia/luciole.spec
+      - noctalia/noctalia-greeter.spec
   push:
     branches:
       - main
@@ -24,6 +27,9 @@ on:
       - herdrdev/herdr-app.spec
       - herdrdev/herdr-core.spec
       - xremap/xremap.spec
+      - noctalia/noctalia.spec
+      - noctalia/luciole.spec
+      - noctalia/noctalia-greeter.spec
   workflow_dispatch: {}
 permissions:
   contents: read
