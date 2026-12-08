@@ -4,13 +4,13 @@ Name:           hex
 # Keep each architecture's version and checksum together for Renovate.
 %ifarch x86_64
 %global upstream_arch x64
-%global upstream_rpm_sha256 ad0720c5535bdc171ab02449edd8d328b528c2a2ee514224ffb9d0bba683f570
-Version:        3.6.1
+%global upstream_rpm_sha256 5bf754c8b2106d2e07ec480588e1cc0925cec89e6290638cf61ff8bd147529eb
+Version:        3.7.0
 %endif
 %ifarch aarch64
 %global upstream_arch arm64
-%global upstream_rpm_sha256 9b9083798587338c11a34e6167a83ba8ea5745d3ac97d6e3a22ae11e8442a198
-Version:        3.6.1
+%global upstream_rpm_sha256 92ba004e104a332f55d6b9580379552b975bcf84ee76ec6d542cd56c5494e2a5
+Version:        3.7.0
 %endif
 Release:        1%{?dist}
 Summary:        Local voice dictation
