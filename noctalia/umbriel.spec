@@ -1,14 +1,13 @@
-%global commit 8a79cc7ef410a535a29f4e3d5549405a1d95257e
-%global portal_commit 41fd2195296b77463fd2e0f9051b7250f2906d4b
+%global portal_commit 62bb04560bd8a073049259c130533ac8d3126607
 %global portal xdg-desktop-portal-umbriel
 
 Name:           umbriel
-Version:        0~git20261206031250
+Version:        1.0.0
 Release:        %autorelease
 Summary:        Scrolling Wayland compositor
 License:        MIT
 URL:            https://github.com/noctalia-dev/umbriel
-Source0:        https://codeload.github.com/noctalia-dev/umbriel/tar.gz/%{commit}#/%{name}-%{commit}.tar.gz
+Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:        https://codeload.github.com/noctalia-dev/%{portal}/tar.gz/%{portal_commit}#/%{portal}-%{portal_commit}.tar.gz
 ExclusiveArch:  x86_64 aarch64
 
@@ -41,7 +40,7 @@ Provides ScreenCast, Screenshot, InputCapture and GlobalShortcuts on
 Umbriel. Includes the share picker and D-Bus activation files.
 
 %prep
-%autosetup -p1 -n %{name}-%{commit} -a1
+%autosetup -p1 -a1
 cp -p umbrielfx/LICENSE LICENSE.umbrielfx
 # Never publish a backend other than the one tested with this compositor.
 jq -e --arg rev '%{portal_commit}' \
@@ -89,6 +88,7 @@ popd
 
 %files -n %{portal}
 %license %{portal}-%{portal_commit}/LICENSE
+%{_bindir}/umbriel-global-shortcuts-editor
 %{_libexecdir}/%{portal}
 %{_libexecdir}/umbriel-share-picker
 %{_datadir}/%{portal}/
