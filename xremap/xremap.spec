@@ -13,6 +13,8 @@ Source0:        https://codeload.github.com/xremap/xremap/tar.gz/%{commit}#/%{na
 # Reviewed for 0.15.20: upstream locks rustix 1.1.5; refresh lockfile patch context.
 # patch-guard: remove-after-version=0.15.20 reason=rustix-security-fix
 Patch0:         xremap-rustix.patch
+# patch-guard: remove-after-version=0.15.20 reason=serde-json-security-fixes
+Patch1:         xremap-serde-json.patch
 Source2:        README.md
 Source3:        xremap.service
 Source4:        xremap-user.service
