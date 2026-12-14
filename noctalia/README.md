@@ -13,7 +13,7 @@ lists the current Fedora releases, architectures, and builds.
 
 | Package | What it installs |
 | --- | --- |
-| `noctalia-desktop` | The **Noctalia** login session, all components below, and [Ghostty](https://copr.fedorainfracloud.org/coprs/scottames/ghostty/). |
+| `noctalia-desktop` | The **Umbriel (Noctalia)** login session, all components below, and [Ghostty](https://copr.fedorainfracloud.org/coprs/scottames/ghostty/). |
 | [`noctalia`](https://github.com/noctalia-dev/noctalia) | The desktop shell. A newer Fedora RPM can also satisfy this dependency. |
 | [`umbriel`](https://github.com/noctalia-dev/umbriel) | The compositor and its standalone **Umbriel** login session. |
 | [`xdg-desktop-portal-umbriel`](https://github.com/noctalia-dev/xdg-desktop-portal-umbriel) | The Umbriel screen-sharing backend and picker. |
@@ -39,10 +39,15 @@ lists the current Fedora releases, architectures, and builds.
    sudo dnf install noctalia-desktop
    ```
 
-3. Log out and select **Noctalia** in your display manager. Super+Enter opens
-   Ghostty, Luciole handles file dialogs, and Umbriel handles screen sharing.
-   To override the terminal binding, see [Umbriel's configuration guide](https://github.com/noctalia-dev/umbriel/blob/main/docs/user/configuration.md#include).
-   The suite defaults file is `/usr/share/noctalia-desktop/xdg/umbriel/config.toml`.
+3. Log out and select a session in your display manager:
+
+   - **Umbriel** starts the standalone compositor. The `umbriel` package provides this session.
+   - **Umbriel (Noctalia)** starts Umbriel with the Noctalia shell and the suite defaults.
+     This session requires `noctalia-desktop`. Super+Enter opens Ghostty, Luciole handles
+     file dialogs, and Umbriel handles screen sharing.
+
+To override the terminal binding, see [Umbriel's configuration guide](https://github.com/noctalia-dev/umbriel/blob/main/docs/user/configuration.md#include).
+The suite defaults file is `/usr/share/noctalia-desktop/xdg/umbriel/config.toml`.
 
 ### Optional greeter
 
