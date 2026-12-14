@@ -10,10 +10,11 @@ Summary:        Linux key remapper with X11 and Wayland desktop support
 License:        MIT
 URL:            https://github.com/xremap/xremap
 Source0:        https://codeload.github.com/xremap/xremap/tar.gz/%{commit}#/%{name}-%{commit}.tar.gz
-# Reviewed for 0.15.20: upstream locks rustix 1.1.5; refresh lockfile patch context.
-# patch-guard: remove-after-version=0.15.20 reason=rustix-security-fix
+# Reviewed for 0.15.21: upstream still locks rustix 1.1.5 and serde_json 1.0.154.
+# Both security patches apply unchanged; the dependency audit passes.
+# patch-guard: remove-after-version=0.15.21 reason=rustix-security-fix
 Patch0:         xremap-rustix.patch
-# patch-guard: remove-after-version=0.15.20 reason=serde-json-security-fixes
+# patch-guard: remove-after-version=0.15.21 reason=serde-json-security-fixes
 Patch1:         xremap-serde-json.patch
 Source2:        README.md
 Source3:        xremap.service
