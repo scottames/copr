@@ -1,10 +1,10 @@
 %global upstream_rpm ZenNotes-%{version}-linux-x86_64.rpm
-%global upstream_rpm_sha256 b52b49f17c5900f38bbdc29f61e91d4df89c2d276a8285557fc4b31d550baa61
+%global upstream_rpm_sha256 5aa16fa67c1739e87fcd89e73a20b3cb8548ba71b217cb1862902d03534ae361
 %global app_dir %{_libdir}/%{name}
 %global debug_package %{nil}
 
 Name:           zennotes
-Version:        2.99.0
+Version:        2.100.0
 Release:        1%{?dist}
 Summary:        Markdown notes app with local-first vaults
 
