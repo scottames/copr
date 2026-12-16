@@ -1,8 +1,8 @@
-%global portal_commit 62bb04560bd8a073049259c130533ac8d3126607
+%global portal_commit cec1474cb7f0cdc1ebe1d7087694aeef2d297140
 %global portal xdg-desktop-portal-umbriel
 
 Name:           umbriel
-Version:        1.0.0
+Version:        1.1.0
 Release:        %autorelease
 Summary:        Scrolling Wayland compositor
 License:        MIT
