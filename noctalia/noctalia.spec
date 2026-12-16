@@ -1,5 +1,5 @@
 Name:           noctalia
-Version:        5.6.0
+Version:        5.8.0
 Release:        %autorelease
 ExclusiveArch:  x86_64 aarch64
 Summary:        A sleek, customizable desktop shell crafted for Wayland
@@ -28,6 +28,7 @@ License:        Apache-2.0 AND MIT AND BSD-3-Clause AND HPND-sell-variant AND LG
 
 URL:            https://github.com/noctalia-dev/noctalia
 Source:         %{url}/archive/v%{version}/noctalia-%{version}.tar.gz
+Source1:        noctalia.pam
 
 BuildRequires:  meson
 BuildRequires:  gcc
@@ -92,6 +93,9 @@ Requires:       git-core
 # Default sound theme
 Requires:       sound-theme-freedesktop
 
+# Provides the password-auth PAM stack.
+Requires:       authselect-libs
+
 # Optional requirements for various functionality
 Recommends:     upower
 Recommends:     power-profiles-daemon
@@ -151,7 +155,8 @@ mv third_party/material_color_utilities/LICENSE LICENSE.material_color_utilities
 
 
 %conf
-%meson -Dtests=enabled
+# Noctalia handles fingerprint verification separately from password PAM.
+%meson -Dtests=enabled -Dpam_service=noctalia
 
 
 %build
@@ -160,6 +165,8 @@ mv third_party/material_color_utilities/LICENSE LICENSE.material_color_utilities
 
 %install
 %meson_install
+
+install -Dpm 0644 %{SOURCE1} %{buildroot}%{_prefix}/lib/pam.d/noctalia
 
 # shell completions
 install -d -m 0755 %{buildroot}%{bash_completions_dir}
@@ -180,6 +187,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/dev.noctalia.Noctalia
 %license LICENSE*
 %{_bindir}/noctalia
 %{_libexecdir}/noctalia
+%{_prefix}/lib/pam.d/noctalia
 %{_datadir}/applications/dev.noctalia.Noctalia.desktop
 %{_datadir}/applications/dev.noctalia.Noctalia.Annotator.desktop
 %{_datadir}/icons/hicolor/scalable/apps/noctalia.svg
