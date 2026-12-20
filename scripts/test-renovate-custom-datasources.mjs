@@ -119,7 +119,7 @@ for (const nextVersion of ['0.15.19', '0.16.7']) {
   });
 }
 
-for (const name of ['herdr-app', 'herdr-core', 'hex', 'hokum']) {
+for (const name of ['herdr-app', 'herdr-core', 'hex', 'hokum', 'darkline']) {
   const herdr = name.startsWith('herdr-');
   const depName = `${herdr ? 'herdrdev' : 'anomalyco'}/${name}`;
   const packageFile = `${depName}.spec`;
@@ -189,6 +189,9 @@ for (const name of ['herdr-app', 'herdr-core', 'hex', 'hokum']) {
         for (const overrides of [{ draft: true }, { prerelease: true }, { tag_name: 'other-tag' }, { assets: [] }]) {
           assert.equal((await transform(arch, [{ ...latest, ...overrides }])).releases.length, 0);
         }
+        if (name === 'darkline') {
+          assert.equal((await transform(arch, [{ ...latest, assets: [latest.assets[i]] }])).releases.length, 0);
+        }
       } else {
         for (const version of [null, '', 'invalid', '1.2.3-beta.1']) {
           assert.equal((await transform(arch, { ...latest, version })).releases.length, 0);
@@ -252,7 +255,7 @@ for (const name of ['herdr-app', 'herdr-core', 'hex', 'hokum']) {
         const upgrade = { ...settings, ...result, ...result.updates[0] };
         await embedChangelogs({ upgrades: [upgrade], stage: 'pr' });
         assert.equal(upgrade.logJSON?.versions[0].releaseNotes.body,
-          name === 'hex' && dep.depType === 'arm64' ? undefined : notes);
+          ['hex', 'darkline'].includes(name) && dep.depType === 'arm64' ? undefined : notes);
         updated = await doAutoReplace(upgrade, updated, false, i === 0);
         assert.equal(extractPackageFile(updated, packageFile, manager).deps[1 - i].currentValue,
           i === 0 ? deps[1].currentValue : (herdr ? `${nextVersion}+${newDigests[0]}` : nextVersion));

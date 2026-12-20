@@ -8,6 +8,7 @@ on:
       - .github/renovate.json5
       - .github/workflows/renovate-config-validator.yaml
       - scripts/test-renovate-custom-datasources.mjs
+      - anomalyco/darkline.spec
       - anomalyco/hex.spec
       - anomalyco/hokum.spec
       - herdrdev/herdr-app.spec
@@ -19,6 +20,7 @@ on:
     paths:
       - .github/renovate.json5
       - scripts/test-renovate-custom-datasources.mjs
+      - anomalyco/darkline.spec
       - anomalyco/hex.spec
       - anomalyco/hokum.spec
       - herdrdev/herdr-app.spec

@@ -45,6 +45,15 @@
       matchDatasources: ['custom.hex-rpm-arm64'],
       fetchChangeLogs: 'off',
     },
+    {
+      matchPackageNames: ['anomalyco/darkline'],
+      groupName: 'darkline RPMs',
+    },
+    {
+      description: 'Use x64 release notes for grouped Darkline RPM updates',
+      matchDatasources: ['custom.darkline-rpm-arm64'],
+      fetchChangeLogs: 'off',
+    },
   ],
   customDatasources: {
     'herdr-app-x86_64': {
@@ -115,6 +124,21 @@
       format: 'json',
       transformTemplates: [
         '($asset:=function($r){($r.assets[name="hex-" & $replace($r.tag_name,/^v/,"") & "-linux-arm64.rpm" and $contains($string(digest),/^sha256:[0-9a-f]{64}$/)])[0]};{"releases":$append([],$map($filter($,function($r){$contains($r.tag_name,/^v/) and $not($r.draft) and $not($r.prerelease) and $exists($asset($r))}),function($r){($a:=$asset($r);{"version":$replace($r.tag_name,/^v/,""),"releaseTimestamp":$r.published_at,"changelogUrl":$r.html_url,"changelogContent":$r.body,"digest":$replace($a.digest,/^sha256:/,"")})})),"sourceUrl":"https://github.com/anomalyco/hex"})',
+      ],
+    },
+    // Both RPMs must be available before either architecture can update.
+    'darkline-rpm-x64': {
+      defaultRegistryUrlTemplate: 'https://api.github.com/repos/anomalyco/darkline/releases',
+      format: 'json',
+      transformTemplates: [
+        '($asset:=function($r,$arch){($r.assets[name="darkline-" & $replace($r.tag_name,/^v/,"") & "-linux-" & $arch & ".rpm" and $contains($string(digest),/^sha256:[0-9a-f]{64}$/)])[0]};{"releases":$append([],$map($filter($,function($r){$contains($r.tag_name,/^v/) and $not($r.draft) and $not($r.prerelease) and $exists($asset($r,"x64")) and $exists($asset($r,"arm64"))}),function($r){($a:=$asset($r,"x64");{"version":$replace($r.tag_name,/^v/,""),"releaseTimestamp":$r.published_at,"changelogUrl":$r.html_url,"changelogContent":$r.body,"digest":$replace($a.digest,/^sha256:/,"")})})),"sourceUrl":"https://github.com/anomalyco/darkline"})',
+      ],
+    },
+    'darkline-rpm-arm64': {
+      defaultRegistryUrlTemplate: 'https://api.github.com/repos/anomalyco/darkline/releases',
+      format: 'json',
+      transformTemplates: [
+        '($asset:=function($r,$arch){($r.assets[name="darkline-" & $replace($r.tag_name,/^v/,"") & "-linux-" & $arch & ".rpm" and $contains($string(digest),/^sha256:[0-9a-f]{64}$/)])[0]};{"releases":$append([],$map($filter($,function($r){$contains($r.tag_name,/^v/) and $not($r.draft) and $not($r.prerelease) and $exists($asset($r,"x64")) and $exists($asset($r,"arm64"))}),function($r){($a:=$asset($r,"arm64");{"version":$replace($r.tag_name,/^v/,""),"releaseTimestamp":$r.published_at,"changelogUrl":$r.html_url,"changelogContent":$r.body,"digest":$replace($a.digest,/^sha256:/,"")})})),"sourceUrl":"https://github.com/anomalyco/darkline"})',
       ],
     },
     'zennotes-rpm': {
@@ -428,6 +452,16 @@
       ],
       depNameTemplate: 'anomalyco/hex',
       datasourceTemplate: 'custom.hex-rpm-{{{depType}}}',
+      versioningTemplate: 'semver',
+    },
+    {
+      customType: 'regex',
+      managerFilePatterns: ['/^anomalyco/darkline\\.spec$/'],
+      matchStrings: [
+        '%global upstream_arch (?<depType>x64|arm64)\\n%global upstream_rpm_sha256 (?<currentDigest>[0-9a-f]{64})\\nVersion:\\s*(?<currentValue>\\S+)',
+      ],
+      depNameTemplate: 'anomalyco/darkline',
+      datasourceTemplate: 'custom.darkline-rpm-{{{depType}}}',
       versioningTemplate: 'semver',
     },
     {
