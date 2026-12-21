@@ -1,5 +1,5 @@
 Name:           noctalia-greeter
-Version:        1.7.2
+Version:        1.7.3
 Release:        %autorelease
 Summary:        Wayland login greeter and compositor for greetd
 License:        MIT AND (Apache-2.0 OR MIT)
