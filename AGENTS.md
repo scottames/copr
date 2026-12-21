@@ -3,6 +3,15 @@
 This repo packages RPM specs for Scotty's COPR. Keep packaging changes small,
 explicit, and easy to review.
 
+## Script locations
+
+- Put shared repository tools in `scripts/`.
+- Put project-only maintenance and test tools in `<project>/scripts/`. CI skips
+  this directory when staging RPM sources; do not reference it from a spec.
+- Keep scripts shipped to users beside the spec and declare them as `SourceN`.
+  For example, `noctalia/start-noctalia.sh` is a session launcher, while
+  `noctalia/scripts/test-install.sh` tests the published packages.
+
 ## Spec Guard Workflow
 
 Temporary downstream spec patches should use guard comments so Renovate updates

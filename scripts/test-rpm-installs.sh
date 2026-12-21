@@ -16,9 +16,9 @@ repo_args=()
 runtime_coprs=()
 also_install=()
 check_installed() { :; } # arguments: install root, package name
-if [[ -f "$project/install-checks.sh" ]]; then
+if [[ -f "$project/scripts/install-checks.sh" ]]; then
   # shellcheck source=/dev/null
-  source "$project/install-checks.sh"
+  source "$project/scripts/install-checks.sh"
 fi
 
 if [[ $source == --published ]]; then
