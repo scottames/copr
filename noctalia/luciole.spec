@@ -1,5 +1,5 @@
 Name:           luciole
-Version:        1.2.0
+Version:        1.3.0
 Release:        %autorelease
 Summary:        Native Wayland file manager and file chooser
 License:        MIT
