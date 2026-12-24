@@ -175,6 +175,7 @@ echo ""
 %{_bindir}/voxtype-osd
 %{_userunitdir}/voxtype.service
 %dir %{_prefix}/lib/voxtype
+%{_prefix}/lib/voxtype/meeting-speaker-host
 %dir %{_prefix}/lib/voxtype/cuda-12
 %{_prefix}/lib/voxtype/cuda-12/libonnxruntime_providers_cuda.so
 %{_prefix}/lib/voxtype/cuda-12/libonnxruntime_providers_shared.so
