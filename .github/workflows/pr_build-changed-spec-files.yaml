@@ -172,7 +172,7 @@ jobs:
         # yamllint disable-line rule:line-length
         uses: dagger/dagger-for-github@27b130bf0f79a7f6fbbbe0fbca6760dc9bb40a77 # v8.4.1
         with:
-          version: 0.21.12
+          version: 1.0.0
           verb: call
           # yamllint disable-line rule:line-length
           args: package-rpms --spec-file "${{ matrix.spec-file }}" --fedora-version "${{ matrix.fedora-version }}" export --path packages
@@ -187,7 +187,7 @@ jobs:
         # yamllint disable-line rule:line-length
         uses: dagger/dagger-for-github@27b130bf0f79a7f6fbbbe0fbca6760dc9bb40a77 # v8.4.1
         with:
-          version: 0.21.12
+          version: 1.0.0
           verb: call
           # yamllint disable-line rule:line-length
           args: test-package --spec-file "${{ matrix.spec-file }}" --fedora-version "${{ matrix.fedora-version }}" --test-script xremap/test-package.sh --package-name xremap
