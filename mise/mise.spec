@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           mise
-Version:        2026.12.17
+Version:        2026.12.18
 Release:        1%{?dist}
 Summary:        The front-end to your dev env
 
