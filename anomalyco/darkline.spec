@@ -4,13 +4,13 @@ Name:           darkline
 # Keep each architecture's version and checksum together for Renovate.
 %ifarch x86_64
 %global upstream_arch x64
-%global upstream_rpm_sha256 b8c7389bb1f94448cefbfc929302802e06333bf8d665997fcce40160175f35ba
-Version:        1.6.0
+%global upstream_rpm_sha256 eae2d91f8bf4a0484217e575033072c92da8f3690cdca23fd7c416f38d5a1022
+Version:        1.6.2
 %endif
 %ifarch aarch64
 %global upstream_arch arm64
-%global upstream_rpm_sha256 f9d6ad3946c8105ac8d78c6d0be79992f0eeee530793ed6d8a398086b2281784
-Version:        1.6.0
+%global upstream_rpm_sha256 a870054bcb7950247c4dd481f34bcd438b89eff7e3f897c9ab2c61f18361584c
+Version:        1.6.2
 %endif
 Release:        1%{?dist}
 Summary:        PDF reader and editor with OCR and a command-line interface
