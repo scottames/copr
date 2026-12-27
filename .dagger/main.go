@@ -88,7 +88,6 @@ func (m *Copr) buildSpecContainer(
 	// Noctalia builds against stock Fedora; Ghostty is a runtime dependency.
 	if filepath.Dir(specFile) != "noctalia" {
 		container = container.WithExec(shC("dnf copr enable -y scottames/awww")).
-			WithExec(shC("dnf copr enable -y scottames/hypr")).
 			WithExec(shC("dnf copr enable -y scottames/ghostty")).
 			WithExec(shC("dnf copr enable -y scottames/vicinae")).
 			WithExec(shC("dnf copr enable -y scottames/zen-browser"))

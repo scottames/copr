@@ -103,7 +103,7 @@ base_ref() {
 changed_specs() {
     local base=$1
 
-    git diff --name-only "$base" -- '*/*.spec'
+    git diff --name-only --diff-filter=d "$base" -- '*/*.spec'
 }
 
 check_patch_guards() {
