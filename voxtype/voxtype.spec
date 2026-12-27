@@ -1,10 +1,10 @@
 %global upstream_release 1
 %global upstream_rpm %{name}-%{version}-%{upstream_release}.x86_64.rpm
-%global upstream_rpm_sha256 05f5c0969f42864bcaacc0fb56293ce2ec61b113be10fe98fa1bccf8753e2c08
+%global upstream_rpm_sha256 8051e1732ff9aa7fa0384f00d0ca07b599245d24bd5dbab77a1ee4b1fb13dcc4
 %global debug_package %{nil}
 
 Name:           voxtype
-Version:        1.3.2
+Version:        1.4.0
 Release:        1%{?dist}
 Summary:        Push-to-talk voice-to-text for Linux
 
@@ -175,6 +175,7 @@ echo ""
 %{_bindir}/voxtype-osd
 %{_userunitdir}/voxtype.service
 %dir %{_prefix}/lib/voxtype
+%{_prefix}/lib/voxtype/meeting-speaker-host
 %dir %{_prefix}/lib/voxtype/cuda-12
 %{_prefix}/lib/voxtype/cuda-12/libonnxruntime_providers_cuda.so
 %{_prefix}/lib/voxtype/cuda-12/libonnxruntime_providers_shared.so
