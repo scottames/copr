@@ -72,7 +72,7 @@ The fixer resets stale releases and removes expired guarded patches. You can
 target a spec explicitly:
 
 ```bash
-scripts/fix-spec-guards.sh --apply hypr/example.spec
+scripts/fix-spec-guards.sh --apply mise/mise.spec
 ```
 
 ## Verification

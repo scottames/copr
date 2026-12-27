@@ -20,7 +20,7 @@ dagger call build-spec-file \
 description = "Build all changed spec files"
 run = '''
 #!/usr/bin/env bash
-changed_files=$(git diff --name-only HEAD~1 HEAD -- '*.spec')
+changed_files=$(git diff --name-only --diff-filter=d HEAD~1 HEAD -- '*.spec')
 
 if [ -n "$changed_files" ]; then
   while IFS= read -r file; do
