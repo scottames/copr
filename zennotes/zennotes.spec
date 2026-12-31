@@ -223,9 +223,7 @@ update-mime-database -n %{_datadir}/mime || :
 %{app_dir}/chrome_crashpad_handler
 %attr(4755,root,root) %{app_dir}/chrome-sandbox
 %{app_dir}/icudtl.dat
-%{app_dir}/libEGL.so
 %{app_dir}/libffmpeg.so
-%{app_dir}/libGLESv2.so
 %{app_dir}/libvk_swiftshader.so
 %{app_dir}/libvulkan.so.1
 %{app_dir}/LICENSE.electron.txt
