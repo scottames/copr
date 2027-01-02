@@ -1,10 +1,10 @@
 %global upstream_release 1
 %global upstream_rpm %{name}-%{version}-%{upstream_release}.x86_64.rpm
-%global upstream_rpm_sha256 a43f40be1c422d50aaecfb61a5da54ffa3d6e7950af4822708fc47bd97134110
+%global upstream_rpm_sha256 01c5a365d21f8dac452e517f2207d5ea12d45844e6cd855233cf6687a48d5921
 %global debug_package %{nil}
 
 Name:           voxtype
-Version:        1.4.5
+Version:        2.0.0
 Release:        1%{?dist}
 Summary:        Push-to-talk voice-to-text for Linux
 
